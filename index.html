@@ -1,0 +1,1924 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <!-- ============================================ -->
+    <!-- META TAGS                                    -->
+    <!-- ============================================ -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Application interactive de gestion de tâches pour salon de coiffure ND COLOR">
+    <meta name="keywords" content="gestion des tâches, salon de coiffure, ND COLOR, application web, JavaScript, HTML5, CSS3">
+    <meta name="robots" content="index, follow">
+    <meta name="language" content="French">
+    <meta name="revisit-after" content="7 days">
+    <meta name="rating" content="General">
+    <meta name="distribution" content="Global">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="author" content="Jean-Claude Lugo - MODE 83">
+    <meta name="theme-color" content="#d4af37">
+
+
+    <link rel="shortcut icon" href="images/favicon.png" type="image/x-icon">
+    
+    <title>Gestion des Tâches - Salon ND COLOR</title>
+    
+    <!-- ============================================ -->
+    <!-- BOOTSTRAP 5.3.0 CSS                          -->
+    <!-- ============================================ -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- ============================================ -->
+    <!-- BOOTSTRAP ICONS                              -->
+    <!-- ============================================ -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    
+    <!-- ============================================ -->
+    <!-- GOOGLE FONTS                                 -->
+    <!-- ============================================ -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- ============================================ -->
+    <!-- STYLES PERSONNALISÉS                         -->
+    <!-- ============================================ -->
+    <style>
+        /* ================================================== */
+        /* VARIABLES CSS                                      */
+        /* ================================================== */
+        :root {
+            --primary-color: #d4af37;
+            --primary-dark: #b8941f;
+            --secondary-color: #2c3e50;
+            --success-color: #27ae60;
+            --warning-color: #f39c12;
+            --danger-color: #e74c3c;
+            --info-color: #3498db;
+            --light-bg: #f8f9fa;
+            --white: #ffffff;
+            --text-dark: #2c3e50;
+            --text-muted: #7f8c8d;
+            --shadow-sm: 0 2px 4px rgba(0,0,0,0.1);
+            --shadow-md: 0 4px 8px rgba(0,0,0,0.15);
+            --shadow-lg: 0 8px 16px rgba(0,0,0,0.2);
+            --transition: all 0.3s ease;
+        }
+
+        /* ================================================== */
+        /* STYLES GÉNÉRAUX                                    */
+        /* ================================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: var(--text-dark);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .main-content {
+            flex: 1;
+        }
+
+        /* ================================================== */
+        /* NAVIGATION                                         */
+        /* ================================================== */
+        .navbar {
+            background: linear-gradient(135deg, var(--secondary-color) 0%, #34495e 100%);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .navbar-brand .brand-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, var(--primary-color), #f1c40f);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .navbar-brand i {
+            color: var(--primary-color);
+            animation: rotate 3s ease-in-out infinite;
+        }
+
+        @keyframes rotate {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(20deg); }
+        }
+
+        .nav-link {
+            color: rgba(255,255,255,0.8) !important;
+            transition: var(--transition);
+        }
+
+        .nav-link:hover {
+            color: var(--primary-color) !important;
+        }
+
+        /* ================================================== */
+        /* EN-TÊTE DE PAGE                                    */
+        /* ================================================== */
+        .page-header h1 {
+            font-family: 'Playfair Display', serif;
+            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* ================================================== */
+        /* CARTES DE STATISTIQUES - VERSION CORRIGÉE          */
+        /* ================================================== */
+        .stat-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: var(--shadow-md);
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            transition: var(--transition);
+            border-left: 5px solid;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            transition: width 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .stat-card:hover::before {
+            width: 10px;
+        }
+
+        /* Icônes des statistiques avec cercle coloré */
+        .stat-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .stat-icon i {
+            font-size: 2rem;
+            color: var(--white);
+        }
+
+        .stat-content {
+            flex: 1;
+        }
+
+        .stat-content h3 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin: 0;
+            color: var(--text-dark);
+            line-height: 1;
+        }
+
+        .stat-content p {
+            margin: 0.5rem 0 0 0;
+            color: var(--text-muted);
+            font-weight: 500;
+            font-size: 1rem;
+        }
+
+        /* Couleurs spécifiques pour chaque statut */
+        .stat-pending {
+            border-left-color: var(--warning-color);
+        }
+
+        .stat-pending .stat-icon {
+            background: linear-gradient(135deg, var(--warning-color), #f1c40f);
+        }
+
+        .stat-progress {
+            border-left-color: var(--info-color);
+        }
+
+        .stat-progress .stat-icon {
+            background: linear-gradient(135deg, var(--info-color), #2980b9);
+        }
+
+        .stat-completed {
+            border-left-color: var(--success-color);
+        }
+
+        .stat-completed .stat-icon {
+            background: linear-gradient(135deg, var(--success-color), #229954);
+        }
+
+        /* ================================================== */
+        /* CARTES DE TÂCHES                                   */
+        /* ================================================== */
+        .task-card {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+            border-top: 4px solid;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .task-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.25);
+        }
+
+        .task-card.priority-high {
+            border-top-color: var(--danger-color);
+        }
+
+        .task-card.priority-medium {
+            border-top-color: var(--warning-color);
+        }
+
+        .task-card.priority-low {
+            border-top-color: #95a5a6;
+        }
+
+        .task-card-header {
+            padding: 1rem 1.5rem;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .task-card-body {
+            padding: 1.5rem;
+            flex: 1;
+        }
+
+        .task-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .task-description {
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .task-date {
+            color: var(--text-muted);
+            display: block;
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .task-card-footer {
+            padding: 1rem 1.5rem;
+            background: #f8f9fa;
+            display: flex;
+            gap: 0.5rem;
+            justify-content: flex-end;
+        }
+
+        /* ================================================== */
+        /* BADGES                                             */
+        /* ================================================== */
+        .priority-badge,
+        .status-badge {
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .priority-badge.priority-high {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: var(--white);
+        }
+
+        .priority-badge.priority-medium {
+            background: linear-gradient(135deg, #f39c12, #e67e22);
+            color: var(--white);
+        }
+
+        .priority-badge.priority-low {
+            background: linear-gradient(135deg, #95a5a6, #7f8c8d);
+            color: var(--white);
+        }
+
+        .status-badge.status-pending {
+            background: linear-gradient(135deg, #f39c12, #f1c40f);
+            color: var(--white);
+        }
+
+        .status-badge.status-in_progress {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: var(--white);
+        }
+
+        .status-badge.status-completed {
+            background: linear-gradient(135deg, #27ae60, #229954);
+            color: var(--white);
+        }
+
+        /* ================================================== */
+        /* ÉTAT VIDE                                          */
+        /* ================================================== */
+        .empty-state {
+            text-align: center;
+            padding: 5rem 2rem;
+            background: var(--white);
+            border-radius: 20px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .empty-state i {
+            font-size: 5rem;
+            color: var(--text-muted);
+            opacity: 0.3;
+            margin-bottom: 1.5rem;
+        }
+
+        .empty-state h3 {
+            color: var(--text-dark);
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .empty-state p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+
+        /* ================================================== */
+        /* FORMULAIRES                                        */
+        /* ================================================== */
+        .form-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: var(--secondary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-control,
+        .form-select {
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            padding: 0.75rem 1rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.2rem rgba(212, 175, 55, 0.25);
+        }
+
+        .form-control-lg {
+            font-size: 1.1rem;
+            padding: 1rem 1.25rem;
+        }
+
+        /* ================================================== */
+        /* BOUTONS                                            */
+        /* ================================================== */
+        .btn {
+            border-radius: 50px;
+            padding: 0.6rem 1.5rem;
+            font-weight: 500;
+            transition: var(--transition);
+            border: none;
+        }
+
+        .btn-lg {
+            padding: 0.8rem 2rem;
+            font-size: 1.1rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, var(--primary-dark), #9d7918);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-outline-primary {
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            background: transparent;
+        }
+
+        .btn-outline-primary:hover {
+            background: var(--primary-color);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline-danger {
+            border: 2px solid var(--danger-color);
+            color: var(--danger-color);
+            background: transparent;
+        }
+
+        .btn-outline-danger:hover {
+            background: var(--danger-color);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline-secondary {
+            border: 2px solid #6c757d;
+            color: #6c757d;
+            background: transparent;
+        }
+
+        .btn-outline-secondary:hover {
+            background: #6c757d;
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline-success {
+            border: 2px solid var(--success-color);
+            color: var(--success-color);
+            background: transparent;
+        }
+
+        .btn-outline-success:hover {
+            background: var(--success-color);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        /* ================================================== */
+        /* ALERTES                                            */
+        /* ================================================== */
+        .alert {
+            border-radius: 15px;
+            border: none;
+            padding: 1.25rem;
+            box-shadow: var(--shadow-sm);
+            animation: slideDown 0.5s ease;
+        }
+
+        .alert-success {
+            background: linear-gradient(135deg, #d4edda, #c3e6cb);
+            color: #155724;
+        }
+
+        .alert-info {
+            background: linear-gradient(135deg, #d1ecf1, #bee5eb);
+            color: #0c5460;
+        }
+
+        .alert-danger {
+            background: linear-gradient(135deg, #f8d7da, #f5c6cb);
+            color: #721c24;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ================================================== */
+        /* FOOTER                                             */
+        /* ================================================== */
+        .footer {
+            margin-top: auto;
+            background: linear-gradient(135deg, var(--secondary-color), #34495e);
+            color: var(--white);
+        }
+
+        /* ================================================== */
+        /* FILTRES ET RECHERCHE                               */
+        /* ================================================== */
+        .filters-section {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow-md);
+            margin-bottom: 2rem;
+        }
+
+        .search-box {
+            position: relative;
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+        }
+
+        .search-box input {
+            padding-left: 3rem;
+        }
+
+        /* Input file caché pour l'import */
+        #importFileInput {
+            display: none;
+        }
+
+        /* ================================================== */
+        /* ANIMATIONS                                         */
+        /* ================================================== */
+        .fade-in {
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .shake {
+            animation: shake 0.5s ease;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        /* ================================================== */
+        /* RESPONSIVE                                         */
+        /* ================================================== */
+        @media (max-width: 768px) {
+            .task-card-footer {
+                flex-direction: column;
+            }
+            
+            .task-card-footer .btn {
+                width: 100%;
+            }
+            
+            .stat-card {
+                padding: 1.5rem;
+            }
+
+            .stat-icon {
+                width: 60px;
+                height: 60px;
+            }
+
+            .stat-icon i {
+                font-size: 1.5rem;
+            }
+
+            .stat-content h3 {
+                font-size: 2rem;
+            }
+            
+            .form-card {
+                padding: 1.5rem;
+            }
+
+            .filters-section {
+                padding: 1rem;
+            }
+
+            .navbar-brand .brand-text {
+                font-size: 1.2rem;
+            }
+        }
+
+        /* ================================================== */
+        /* MODAL PERSONNALISÉ                                 */
+        /* ================================================== */
+        .modal-content {
+            border-radius: 20px;
+            border: none;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .modal-header {
+            border-top-left-radius: 20px;
+            border-top-right-radius: 20px;
+        }
+
+        /* ================================================== */
+/* PERSONNALISATION BARRE DE DÉFILEMENT - CHROME     */
+/* ================================================== */
+
+/* Largeur de la barre de défilement */
+::-webkit-scrollbar {
+    width: 12px;
+}
+
+/* Fond de la barre de défilement (track) */
+::-webkit-scrollbar-track {
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    border-radius: 10px;
+}
+
+/* Poignée de la barre de défilement (thumb) */
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #d4af37 0%, #b8941f 100%);
+    border-radius: 10px;
+    border: 2px solid #f5f7fa;
+    transition: all 0.3s ease;
+}
+
+/* Poignée au survol */
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, #b8941f 0%, #d4af37 100%);
+    border-color: #2c3e50;
+}
+
+/* Poignée lors du clic */
+::-webkit-scrollbar-thumb:active {
+    background: #b8941f;
+}
+
+/* ================================================== */
+/* BOUTON RETOUR EN HAUT - PREMIUM                    */
+/* ================================================== */
+
+.scroll-to-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+    border: none;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(212, 175, 55, 0.4);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(100px) scale(0.8);
+    transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    z-index: 9999;
+    overflow: hidden;
+}
+
+.scroll-to-top.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+}
+
+.scroll-to-top::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s ease, height 0.6s ease;
+}
+
+.scroll-to-top:hover::before {
+    width: 100%;
+    height: 100%;
+}
+
+.scroll-to-top i {
+    font-size: 1.5rem;
+    color: var(--white);
+    position: relative;
+    z-index: 2;
+    animation: bounceArrow 2s ease-in-out infinite;
+}
+
+.scroll-to-top:hover i {
+    animation: elevatorUp 0.6s ease-out forwards;
+}
+
+.scroll-to-top:active {
+    transform: translateY(0) scale(0.95);
+}
+
+/* Barre de progression circulaire */
+.scroll-progress {
+    position: absolute;
+    top: -3px;
+    left: -3px;
+    right: -3px;
+    bottom: -3px;
+    border-radius: 50%;
+    border: 3px solid transparent;
+    border-top-color: var(--white);
+    transition: transform 0.3s ease;
+    opacity: 0.8;
+}
+
+.scroll-to-top:hover .scroll-progress {
+    animation: rotateProgress 1s linear infinite;
+}
+
+/* Effet de pulsation */
+.scroll-to-top::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+    animation: pulse 2s ease-in-out infinite;
+    z-index: -1;
+}
+
+/* ================================================== */
+/* ANIMATIONS                                         */
+/* ================================================== */
+
+/* Animation de rebond de la flèche */
+@keyframes bounceArrow {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+/* Animation d'ascenseur */
+@keyframes elevatorUp {
+    0% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+    50% {
+        transform: translateY(-30px);
+        opacity: 0;
+    }
+    51% {
+        transform: translateY(30px);
+        opacity: 0;
+    }
+    100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Animation de pulsation */
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.1);
+        opacity: 0.7;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Animation de rotation de la barre de progression */
+@keyframes rotateProgress {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* Effet de brillance au passage de la souris */
+@keyframes shine {
+    0% {
+        left: -100%;
+    }
+    100% {
+        left: 100%;
+    }
+}
+
+.scroll-to-top:hover {
+    box-shadow: 0 12px 30px rgba(212, 175, 55, 0.6),
+                0 0 30px rgba(212, 175, 55, 0.3);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .scroll-to-top {
+        width: 50px;
+        height: 50px;
+        bottom: 20px;
+        right: 20px;
+    }
+    
+    .scroll-to-top i {
+        font-size: 1.2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .scroll-to-top {
+        width: 45px;
+        height: 45px;
+        bottom: 15px;
+        right: 15px;
+    }
+    
+    .scroll-to-top i {
+        font-size: 1rem;
+    }
+}
+    </style>
+</head>
+<body>
+    <!-- ============================================ -->
+    <!-- NAVIGATION                                   -->
+    <!-- ============================================ -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="#" onclick="showListView()">
+                <i class="bi bi-scissors me-2 fs-3"></i>
+                <span class="brand-text">Salon ND COLOR</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showListView()">
+                            <i class="bi bi-list-task me-1"></i> Tâches
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showCreateForm()">
+                            <i class="bi bi-plus-circle me-1"></i> Nouvelle tâche
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="triggerImport()">
+                            <i class="bi bi-upload me-1"></i> Importer
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="exportTasks()">
+                            <i class="bi bi-download me-1"></i> Exporter
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="clearAllTasks()">
+                            <i class="bi bi-trash me-1"></i> Tout effacer
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Input file caché pour l'import -->
+    <input type="file" id="importFileInput" accept=".json" onchange="handleFileImport(event)">
+
+    <!-- ============================================ -->
+    <!-- CONTENU PRINCIPAL                            -->
+    <!-- ============================================ -->
+    <main class="main-content">
+        <div class="container py-5">
+            <!-- Zone d'alerte -->
+            <div id="alertZone"></div>
+
+            <!-- Vue Liste -->
+            <div id="listView">
+                <!-- En-tête -->
+                <div class="page-header mb-5">
+                    <div class="row align-items-center">
+                        <div class="col-md-8">
+                            <h1 class="display-4 fw-bold mb-2">
+                                <i class="bi bi-clipboard-check text-primary"></i>
+                                Gestion des tâches
+                            </h1>
+                            <p class="text-muted lead">Organisez les activités de votre salon de coiffure</p>
+                        </div>
+                        <div class="col-md-4 text-md-end">
+                            <button class="btn btn-primary btn-lg shadow-sm" onclick="showCreateForm()">
+                                <i class="bi bi-plus-circle me-2"></i> Nouvelle tâche
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Filtres et recherche -->
+                <div class="filters-section">
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <div class="search-box">
+                                <i class="bi bi-search"></i>
+                                <input type="text" class="form-control" id="searchInput" placeholder="Rechercher une tâche...">
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <select class="form-select" id="filterStatus">
+                                <option value="all">Tous les statuts</option>
+                                <option value="pending">En attente</option>
+                                <option value="in_progress">En cours</option>
+                                <option value="completed">Terminée</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <select class="form-select" id="filterPriority">
+                                <option value="all">Toutes priorités</option>
+                                <option value="high">Haute</option>
+                                <option value="medium">Moyenne</option>
+                                <option value="low">Basse</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <select class="form-select" id="sortBy">
+                                <option value="date_desc">Plus récent</option>
+                                <option value="date_asc">Plus ancien</option>
+                                <option value="priority">Priorité</option>
+                                <option value="title">Titre</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <button class="btn btn-outline-success w-100" onclick="triggerImport()">
+                                <i class="bi bi-upload me-1"></i> Importer
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Statistiques -->
+                <div class="row mb-4" id="statsContainer">
+                    <!-- Les statistiques seront générées dynamiquement -->
+                </div>
+
+                <!-- Liste des tâches -->
+                <div class="row" id="tasksContainer">
+                    <!-- Les tâches seront générées dynamiquement -->
+                </div>
+            </div>
+
+            <!-- Vue Formulaire -->
+            <div id="formView" style="display: none;">
+                <div class="row justify-content-center">
+                    <div class="col-lg-8">
+                        <div class="page-header mb-4">
+                            <h1 class="display-5 fw-bold">
+                                <i class="bi bi-pencil-square text-primary" id="formIcon"></i>
+                                <span id="formTitle">Nouvelle tâche</span>
+                            </h1>
+                            <p class="text-muted" id="formSubtitle">Créez une nouvelle tâche pour votre salon</p>
+                        </div>
+
+                        <div class="form-card">
+                            <form id="taskForm" class="needs-validation" novalidate>
+                                <input type="hidden" id="taskId">
+                                
+                                <!-- Titre -->
+                                <div class="mb-4">
+                                    <label for="taskTitle" class="form-label">
+                                        <i class="bi bi-card-heading me-1"></i> Titre de la tâche *
+                                    </label>
+                                    <input type="text" class="form-control form-control-lg" id="taskTitle" required>
+                                    <div class="invalid-feedback">
+                                        Veuillez saisir un titre pour la tâche.
+                                    </div>
+                                </div>
+
+                                <!-- Description -->
+                                <div class="mb-4">
+                                    <label for="taskDescription" class="form-label">
+                                        <i class="bi bi-text-paragraph me-1"></i> Description
+                                    </label>
+                                    <textarea class="form-control" id="taskDescription" rows="4"></textarea>
+                                </div>
+
+                                <!-- Statut et Priorité -->
+                                <div class="row mb-4">
+                                    <div class="col-md-6">
+                                        <label for="taskStatus" class="form-label">
+                                            <i class="bi bi-list-check me-1"></i> Statut *
+                                        </label>
+                                        <select class="form-select form-select-lg" id="taskStatus" required>
+                                            <option value="pending">En attente</option>
+                                            <option value="in_progress">En cours</option>
+                                            <option value="completed">Terminée</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="taskPriority" class="form-label">
+                                            <i class="bi bi-flag me-1"></i> Priorité *
+                                        </label>
+                                        <select class="form-select form-select-lg" id="taskPriority" required>
+                                            <option value="low">Basse</option>
+                                            <option value="medium">Moyenne</option>
+                                            <option value="high">Haute</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <!-- Boutons d'action -->
+                                <div class="d-flex gap-2 justify-content-end">
+                                    <button type="button" class="btn btn-lg btn-outline-secondary" onclick="showListView()">
+                                        <i class="bi bi-x-circle me-2"></i> Annuler
+                                    </button>
+                                    <button type="submit" class="btn btn-lg btn-primary">
+                                        <i class="bi bi-check-circle me-2"></i> Enregistrer
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ============================================ -->
+    <!-- FOOTER                                       -->
+    <!-- ============================================ -->
+    <footer class="footer text-white text-center py-4 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12">
+                    <p class="mb-2">
+                        <i class="bi bi-scissors"></i> 
+                        <strong>Salon ND COLOR</strong> - Gestion des tâches
+                    </p>
+                    <p class="small mb-0">
+                        © <span id="currentYear"></span> - Application Interactive HTML5/CSS3/JavaScript | 
+                        <i class="bi bi-heart-fill text-danger"></i> Jean-Claude Lugo - MODE 83
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================ -->
+    <!-- BOUTON RETOUR EN HAUT                        -->
+    <!-- ============================================ -->
+    <button id="scrollToTop" class="scroll-to-top" aria-label="Retour en haut" title="Retour en haut de la page">
+       <i class="bi bi-arrow-up"></i>
+       <span class="scroll-progress"></span>
+    </button>
+
+    <!-- ============================================ -->
+    <!-- BOOTSTRAP 5.3.0 JS                           -->
+    <!-- ============================================ -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- ============================================ -->
+    <!-- JAVASCRIPT DE L'APPLICATION                  -->
+    <!-- ============================================ -->
+    <script>
+        // ========================================================================
+        // CLASSE TASK - Représente une tâche
+        // ========================================================================
+        class Task {
+            constructor(title, description, status, priority, id = null, created_at = null, updated_at = null) {
+                this.id = id || Date.now(); // ID unique basé sur timestamp
+                this.title = title;
+                this.description = description;
+                this.status = status;
+                this.priority = priority;
+                this.created_at = created_at || new Date().toISOString();
+                this.updated_at = updated_at || new Date().toISOString();
+            }
+        }
+
+        // ========================================================================
+        // CLASSE TaskManager - Gestion des tâches
+        // ========================================================================
+        class TaskManager {
+            constructor() {
+                this.tasks = this.loadTasks();
+            }
+
+            // Charger les tâches depuis localStorage
+            loadTasks() {
+                const tasksJSON = localStorage.getItem('ndcolor_tasks');
+                if (tasksJSON) {
+                    try {
+                        return JSON.parse(tasksJSON);
+                    } catch (e) {
+                        console.error('Erreur lors du chargement des tâches:', e);
+                        return [];
+                    }
+                }
+                return [];
+            }
+
+            // Sauvegarder les tâches dans localStorage
+            saveTasks() {
+                try {
+                    localStorage.setItem('ndcolor_tasks', JSON.stringify(this.tasks));
+                    return true;
+                } catch (e) {
+                    console.error('Erreur lors de la sauvegarde des tâches:', e);
+                    return false;
+                }
+            }
+
+            // Ajouter une tâche
+            addTask(task) {
+                this.tasks.unshift(task); // Ajouter au début
+                this.saveTasks();
+                return task;
+            }
+
+            // Récupérer toutes les tâches
+            getAllTasks() {
+                return this.tasks;
+            }
+
+            // Récupérer une tâche par ID
+            getTaskById(id) {
+                return this.tasks.find(task => task.id == id);
+            }
+
+            // Mettre à jour une tâche
+            updateTask(id, updatedTask) {
+                const index = this.tasks.findIndex(task => task.id == id);
+                if (index !== -1) {
+                    this.tasks[index] = {
+                        ...this.tasks[index],
+                        ...updatedTask,
+                        updated_at: new Date().toISOString()
+                    };
+                    this.saveTasks();
+                    return this.tasks[index];
+                }
+                return null;
+            }
+
+            // Supprimer une tâche
+            deleteTask(id) {
+                this.tasks = this.tasks.filter(task => task.id != id);
+                this.saveTasks();
+            }
+
+            // Effacer toutes les tâches
+            clearAllTasks() {
+                this.tasks = [];
+                this.saveTasks();
+            }
+
+            // Importer des tâches depuis un tableau
+            importTasks(importedTasks) {
+                // Validation des données
+                if (!Array.isArray(importedTasks)) {
+                    throw new Error('Le format des données est invalide');
+                }
+
+                // Validation de chaque tâche
+                const validTasks = importedTasks.filter(task => {
+                    return task.title && 
+                           task.status && 
+                           task.priority &&
+                           ['pending', 'in_progress', 'completed'].includes(task.status) &&
+                           ['low', 'medium', 'high'].includes(task.priority);
+                });
+
+                if (validTasks.length === 0) {
+                    throw new Error('Aucune tâche valide trouvée dans le fichier');
+                }
+
+                // Remplacer les tâches existantes
+                this.tasks = validTasks.map(task => ({
+                    id: task.id || Date.now() + Math.random(),
+                    title: task.title,
+                    description: task.description || '',
+                    status: task.status,
+                    priority: task.priority,
+                    created_at: task.created_at || new Date().toISOString(),
+                    updated_at: task.updated_at || new Date().toISOString()
+                }));
+
+                this.saveTasks();
+                return validTasks.length;
+            }
+
+            // Obtenir les statistiques
+            getStats() {
+                return {
+                    pending: this.tasks.filter(t => t.status === 'pending').length,
+                    in_progress: this.tasks.filter(t => t.status === 'in_progress').length,
+                    completed: this.tasks.filter(t => t.status === 'completed').length,
+                    total: this.tasks.length
+                };
+            }
+        }
+
+        // ========================================================================
+        // INITIALISATION DE L'APPLICATION
+        // ========================================================================
+        const taskManager = new TaskManager();
+        let currentEditId = null;
+
+        // Afficher l'année courante dans le footer
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        // ========================================================================
+        // FONCTIONS D'AFFICHAGE
+        // ========================================================================
+
+        // Afficher la liste des tâches
+        function showListView() {
+            document.getElementById('listView').style.display = 'block';
+            document.getElementById('formView').style.display = 'none';
+            currentEditId = null;
+            renderTasks();
+            renderStats();
+        }
+
+        // Afficher le formulaire de création
+        function showCreateForm() {
+            document.getElementById('listView').style.display = 'none';
+            document.getElementById('formView').style.display = 'block';
+            document.getElementById('formTitle').textContent = 'Nouvelle tâche';
+            document.getElementById('formSubtitle').textContent = 'Créez une nouvelle tâche pour votre salon';
+            document.getElementById('taskForm').reset();
+            document.getElementById('taskId').value = '';
+            currentEditId = null;
+            document.getElementById('taskForm').classList.remove('was-validated');
+        }
+
+        // Afficher le formulaire d'édition
+        function showEditForm(id) {
+            const task = taskManager.getTaskById(id);
+            if (task) {
+                document.getElementById('listView').style.display = 'none';
+                document.getElementById('formView').style.display = 'block';
+                document.getElementById('formTitle').textContent = 'Modifier la tâche';
+                document.getElementById('formSubtitle').textContent = 'Mettez à jour les informations de la tâche';
+                
+                document.getElementById('taskId').value = task.id;
+                document.getElementById('taskTitle').value = task.title;
+                document.getElementById('taskDescription').value = task.description;
+                document.getElementById('taskStatus').value = task.status;
+                document.getElementById('taskPriority').value = task.priority;
+                
+                currentEditId = id;
+                document.getElementById('taskForm').classList.remove('was-validated');
+                window.scrollTo(0, 0);
+            }
+        }
+
+        // ========================================================================
+        // RENDU DES STATISTIQUES - VERSION CORRIGÉE
+        // ========================================================================
+        function renderStats() {
+            const stats = taskManager.getStats();
+            const container = document.getElementById('statsContainer');
+            
+            container.innerHTML = `
+                <div class="col-md-4 mb-3">
+                    <div class="stat-card stat-pending fade-in" onclick="filterByStatus('pending')">
+                        <div class="stat-icon">
+                            <i class="bi bi-hourglass-split"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>${stats.pending}</h3>
+                            <p>En attente</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div class="stat-card stat-progress fade-in" onclick="filterByStatus('in_progress')">
+                        <div class="stat-icon">
+                            <i class="bi bi-gear-fill"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>${stats.in_progress}</h3>
+                            <p>En cours</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div class="stat-card stat-completed fade-in" onclick="filterByStatus('completed')">
+                        <div class="stat-icon">
+                            <i class="bi bi-check-circle-fill"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>${stats.completed}</h3>
+                            <p>Terminées</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // ========================================================================
+        // RENDU DES TÂCHES
+        // ========================================================================
+        function renderTasks() {
+            let tasks = taskManager.getAllTasks();
+            const container = document.getElementById('tasksContainer');
+
+            // Appliquer les filtres
+            tasks = applyFilters(tasks);
+
+            if (tasks.length === 0) {
+                const allTasks = taskManager.getAllTasks();
+                if (allTasks.length === 0) {
+                    container.innerHTML = `
+                        <div class="col-12">
+                            <div class="empty-state fade-in">
+                                <i class="bi bi-inbox"></i>
+                                <h3>Aucune tâche</h3>
+                                <p>Commencez par créer votre première tâche ou importez des données existantes !</p>
+                                <div class="d-flex gap-2 justify-content-center flex-wrap">
+                                    <button class="btn btn-primary" onclick="showCreateForm()">
+                                        <i class="bi bi-plus-circle me-2"></i> Créer une tâche
+                                    </button>
+                                    <button class="btn btn-outline-success" onclick="triggerImport()">
+                                        <i class="bi bi-upload me-2"></i> Importer des tâches
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    container.innerHTML = `
+                        <div class="col-12">
+                            <div class="empty-state fade-in">
+                                <i class="bi bi-funnel"></i>
+                                <h3>Aucun résultat</h3>
+                                <p>Aucune tâche ne correspond à vos critères de recherche</p>
+                                <button class="btn btn-primary" onclick="resetFilters()">
+                                    <i class="bi bi-x-circle me-2"></i> Réinitialiser les filtres
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                }
+                return;
+            }
+
+            container.innerHTML = tasks.map(task => `
+                <div class="col-md-6 col-lg-4 mb-4 fade-in">
+                    <div class="task-card priority-${task.priority} status-${task.status}">
+                        <div class="task-card-header">
+                            <span class="priority-badge priority-${task.priority}">
+                                <i class="bi bi-flag-fill me-1"></i>
+                                ${getPriorityLabel(task.priority)}
+                            </span>
+                            <span class="status-badge status-${task.status}">
+                                ${getStatusLabel(task.status)}
+                            </span>
+                        </div>
+                        <div class="task-card-body">
+                            <h5 class="task-title">${escapeHtml(task.title)}</h5>
+                            <p class="task-description">${escapeHtml(task.description || 'Aucune description')}</p>
+                            <small class="task-date">
+                                <i class="bi bi-calendar3 me-1"></i>
+                                ${formatDate(task.created_at)}
+                            </small>
+                        </div>
+                        <div class="task-card-footer">
+                            <button class="btn btn-sm btn-outline-primary" onclick="showEditForm(${task.id})">
+                                <i class="bi bi-pencil"></i> Modifier
+                            </button>
+                            <button class="btn btn-sm btn-outline-danger" onclick="confirmDelete(${task.id}, '${escapeHtml(task.title).replace(/'/g, "\\'")}')">
+                                <i class="bi bi-trash"></i> Supprimer
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ========================================================================
+        // FILTRAGE ET TRI
+        // ========================================================================
+        function applyFilters(tasks) {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const statusFilter = document.getElementById('filterStatus').value;
+            const priorityFilter = document.getElementById('filterPriority').value;
+            const sortBy = document.getElementById('sortBy').value;
+
+            // Filtrer par recherche
+            if (searchTerm) {
+                tasks = tasks.filter(task => 
+                    task.title.toLowerCase().includes(searchTerm) ||
+                    (task.description && task.description.toLowerCase().includes(searchTerm))
+                );
+            }
+
+            // Filtrer par statut
+            if (statusFilter !== 'all') {
+                tasks = tasks.filter(task => task.status === statusFilter);
+            }
+
+            // Filtrer par priorité
+            if (priorityFilter !== 'all') {
+                tasks = tasks.filter(task => task.priority === priorityFilter);
+            }
+
+            // Trier
+            tasks.sort((a, b) => {
+                switch(sortBy) {
+                    case 'date_desc':
+                        return new Date(b.created_at) - new Date(a.created_at);
+                    case 'date_asc':
+                        return new Date(a.created_at) - new Date(b.created_at);
+                    case 'priority':
+                        const priorityOrder = { high: 3, medium: 2, low: 1 };
+                        return priorityOrder[b.priority] - priorityOrder[a.priority];
+                    case 'title':
+                        return a.title.localeCompare(b.title);
+                    default:
+                        return 0;
+                }
+            });
+
+            return tasks;
+        }
+
+        // Filtrer par statut en cliquant sur les cartes de stats
+        function filterByStatus(status) {
+            document.getElementById('filterStatus').value = status;
+            renderTasks();
+        }
+
+        // Réinitialiser les filtres
+        function resetFilters() {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('filterStatus').value = 'all';
+            document.getElementById('filterPriority').value = 'all';
+            document.getElementById('sortBy').value = 'date_desc';
+            renderTasks();
+        }
+
+        // ========================================================================
+        // GESTION DU FORMULAIRE
+        // ========================================================================
+        document.getElementById('taskForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+
+            if (!this.checkValidity()) {
+                this.classList.add('was-validated');
+                return;
+            }
+
+            const title = document.getElementById('taskTitle').value;
+            const description = document.getElementById('taskDescription').value;
+            const status = document.getElementById('taskStatus').value;
+            const priority = document.getElementById('taskPriority').value;
+
+            if (currentEditId) {
+                // Mise à jour
+                taskManager.updateTask(currentEditId, {
+                    title,
+                    description,
+                    status,
+                    priority
+                });
+                showAlert('Tâche mise à jour avec succès !', 'success');
+            } else {
+                // Création
+                const task = new Task(title, description, status, priority);
+                taskManager.addTask(task);
+                showAlert('Tâche créée avec succès !', 'success');
+            }
+
+            showListView();
+        });
+
+        // ========================================================================
+        // SUPPRESSION
+        // ========================================================================
+        function confirmDelete(id, title) {
+            if (confirm(`Voulez-vous vraiment supprimer la tâche :\n\n"${title}"\n\nCette action est irréversible.`)) {
+                deleteTask(id);
+            }
+        }
+
+        function deleteTask(id) {
+            taskManager.deleteTask(id);
+            showAlert('Tâche supprimée avec succès !', 'success');
+            renderTasks();
+            renderStats();
+        }
+
+        // Effacer toutes les tâches
+        function clearAllTasks() {
+            if (confirm('⚠️ ATTENTION ⚠️\n\nVoulez-vous vraiment supprimer TOUTES les tâches ?\n\nCette action est irréversible et effacera définitivement toutes vos données !')) {
+                taskManager.clearAllTasks();
+                showAlert('Toutes les tâches ont été supprimées', 'success');
+                renderTasks();
+                renderStats();
+            }
+        }
+
+        // ========================================================================
+        // IMPORT DES DONNÉES - NOUVELLE FONCTIONNALITÉ
+        // ========================================================================
+        
+        // Déclencher le sélecteur de fichier
+        function triggerImport() {
+            document.getElementById('importFileInput').click();
+        }
+
+        // Gérer l'import du fichier
+        function handleFileImport(event) {
+            const file = event.target.files[0];
+            
+            if (!file) {
+                return;
+            }
+
+            // Vérifier que c'est un fichier JSON
+            if (!file.name.endsWith('.json')) {
+                showAlert('Veuillez sélectionner un fichier JSON valide', 'danger');
+                return;
+            }
+
+            const reader = new FileReader();
+
+            reader.onload = function(e) {
+                try {
+                    // Parser le contenu JSON
+                    const importedData = JSON.parse(e.target.result);
+                    
+                    // Importer les tâches
+                    const count = taskManager.importTasks(importedData);
+                    
+                    // Afficher le succès
+                    showAlert(`✅ ${count} tâche(s) importée(s) avec succès !`, 'success');
+                    
+                    // Réinitialiser le champ file
+                    event.target.value = '';
+                    
+                    // Rafraîchir l'affichage
+                    showListView();
+                    
+                } catch (error) {
+                    console.error('Erreur d\'import:', error);
+                    showAlert(`❌ Erreur lors de l'import : ${error.message}`, 'danger');
+                    event.target.value = '';
+                }
+            };
+
+            reader.onerror = function() {
+                showAlert('❌ Erreur lors de la lecture du fichier', 'danger');
+                event.target.value = '';
+            };
+
+            // Lire le fichier
+            reader.readAsText(file);
+        }
+
+        // ========================================================================
+        // EXPORT DES DONNÉES
+        // ========================================================================
+        function exportTasks() {
+            const tasks = taskManager.getAllTasks();
+            
+            if (tasks.length === 0) {
+                showAlert('Aucune tâche à exporter', 'info');
+                return;
+            }
+
+            // Créer le contenu JSON formaté
+            const dataStr = JSON.stringify(tasks, null, 2);
+            const dataBlob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(dataBlob);
+            
+            // Créer un lien de téléchargement
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `ndcolor-tasks-${new Date().toISOString().split('T')[0]}.json`;
+            
+            // Déclencher le téléchargement
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            // Libérer l'URL
+            URL.revokeObjectURL(url);
+            
+            showAlert(`✅ ${tasks.length} tâche(s) exportée(s) avec succès !`, 'success');
+        }
+
+        // ========================================================================
+        // SYSTÈME D'ALERTES
+        // ========================================================================
+        function showAlert(message, type = 'success') {
+            const alertZone = document.getElementById('alertZone');
+            const alertId = 'alert-' + Date.now();
+            
+            const icons = {
+                success: 'check-circle-fill',
+                danger: 'exclamation-triangle-fill',
+                info: 'info-circle-fill'
+            };
+            
+            const alertHTML = `
+                <div id="${alertId}" class="alert alert-${type} alert-dismissible fade show" role="alert">
+                    <i class="bi bi-${icons[type]} me-2"></i>
+                    ${message}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            `;
+            
+            alertZone.innerHTML = alertHTML;
+            
+            // Auto-masquage après 5 secondes
+            setTimeout(() => {
+                const alert = document.getElementById(alertId);
+                if (alert) {
+                    const bsAlert = new bootstrap.Alert(alert);
+                    bsAlert.close();
+                }
+            }, 5000);
+
+            // Scroll vers le haut pour voir l'alerte
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ========================================================================
+        // FONCTIONS UTILITAIRES
+        // ========================================================================
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            const options = { 
+                day: '2-digit', 
+                month: '2-digit', 
+                year: 'numeric', 
+                hour: '2-digit', 
+                minute: '2-digit' 
+            };
+            return date.toLocaleDateString('fr-FR', options).replace(',', ' à');
+        }
+
+        function getPriorityLabel(priority) {
+            const labels = {
+                high: 'Haute',
+                medium: 'Moyenne',
+                low: 'Basse'
+            };
+            return labels[priority] || priority;
+        }
+
+        function getStatusLabel(status) {
+            const labels = {
+                pending: '<i class="bi bi-clock"></i> En attente',
+                in_progress: '<i class="bi bi-gear-fill"></i> En cours',
+                completed: '<i class="bi bi-check-circle-fill"></i> Terminée'
+            };
+            return labels[status] || status;
+        }
+
+        // ========================================================================
+        // EVENT LISTENERS POUR LES FILTRES
+        // ========================================================================
+        document.getElementById('searchInput').addEventListener('input', renderTasks);
+        document.getElementById('filterStatus').addEventListener('change', renderTasks);
+        document.getElementById('filterPriority').addEventListener('change', renderTasks);
+        document.getElementById('sortBy').addEventListener('change', renderTasks);
+
+        // Changement de couleur dynamique selon la priorité
+        document.getElementById('taskPriority').addEventListener('change', function() {
+            const colors = {
+                high: '#e74c3c',
+                medium: '#f39c12',
+                low: '#95a5a6'
+            };
+            this.style.borderColor = colors[this.value];
+            this.style.color = colors[this.value];
+        });
+
+        // ========================================================================
+        // INITIALISATION AU CHARGEMENT
+        // ========================================================================
+        window.addEventListener('DOMContentLoaded', function() {
+            showListView();
+            
+            // Créer des tâches d'exemple si le localStorage est vide
+            if (taskManager.getAllTasks().length === 0) {
+                createSampleTasks();
+            }
+        });
+
+        // Créer des tâches d'exemple
+        function createSampleTasks() {
+            const sampleTasks = [
+                new Task(
+                    'Réapprovisionner les produits de coloration',
+                    'Commander les teintes les plus vendues : blond platine, châtain et noir',
+                    'pending',
+                    'high'
+                ),
+                new Task(
+                    'Organiser la vitrine pour la nouvelle saison',
+                    'Préparer une mise en scène avec les nouvelles collections automne-hiver',
+                    'in_progress',
+                    'medium'
+                ),
+                new Task(
+                    'Former la nouvelle apprentie',
+                    'Lui montrer les techniques de base et le fonctionnement du salon',
+                    'in_progress',
+                    'high'
+                ),
+                new Task(
+                    'Nettoyer et désinfecter le matériel',
+                    'Nettoyage complet de tous les outils selon les normes d\'hygiène',
+                    'completed',
+                    'high'
+                ),
+                new Task(
+                    'Préparer la campagne marketing été',
+                    'Créer des visuels pour les réseaux sociaux et préparer les promotions',
+                    'pending',
+                    'low'
+                )
+            ];
+
+            sampleTasks.forEach(task => taskManager.addTask(task));
+            showAlert('Des tâches d\'exemple ont été créées ! Vous pouvez les exporter et les réimporter.', 'info');
+        }
+
+        // ========================================================================
+        // RACCOURCIS CLAVIER
+        // ========================================================================
+        document.addEventListener('keydown', function(e) {
+            // Ctrl + N : Nouvelle tâche
+            if ((e.ctrlKey || e.metaKey) && e.key === 'n') {
+                e.preventDefault();
+                showCreateForm();
+            }
+            
+            // Ctrl + I : Importer
+            if ((e.ctrlKey || e.metaKey) && e.key === 'i') {
+                e.preventDefault();
+                triggerImport();
+            }
+            
+            // Ctrl + E : Exporter
+            if ((e.ctrlKey || e.metaKey) && e.key === 'e') {
+                e.preventDefault();
+                exportTasks();
+            }
+            
+            // Échap : Retour à la liste
+            if (e.key === 'Escape') {
+                showListView();
+            }
+        });
+
+        // ========================================================================
+        // LOGS DE DÉBOGAGE
+        // ========================================================================
+        console.log('✨ Application de gestion de tâches chargée avec succès !');
+        console.log('📝 Raccourcis clavier :');
+        console.log('  - Ctrl+N : Nouvelle tâche');
+        console.log('  - Ctrl+I : Importer des tâches');
+        console.log('  - Ctrl+E : Exporter des tâches');
+        console.log('  - Échap  : Retour à la liste');
+        console.log('💾 Stockage : localStorage (ndcolor_tasks)');
+
+
+        // ========================================================================
+// BOUTON RETOUR EN HAUT - EFFET ASCENSEUR
+// ========================================================================
+
+(function() {
+    const scrollToTopBtn = document.getElementById('scrollToTop');
+    const scrollProgress = document.querySelector('.scroll-progress');
+    
+    // Afficher/masquer le bouton selon la position de scroll
+    function toggleScrollButton() {
+        const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const scrollPercent = (scrollTop / docHeight) * 100;
+        
+        if (scrollTop > 300) {
+            scrollToTopBtn.classList.add('show');
+        } else {
+            scrollToTopBtn.classList.remove('show');
+        }
+        
+        // Mise à jour de la barre de progression
+        if (scrollProgress) {
+            scrollProgress.style.transform = `rotate(${scrollPercent * 3.6}deg)`;
+        }
+    }
+    
+    // Fonction de scroll fluide avec effet d'accélération
+    function smoothScrollToTop() {
+        const startPosition = window.pageYOffset;
+        const duration = 1200; // Durée en millisecondes
+        let startTime = null;
+        
+        function animation(currentTime) {
+            if (startTime === null) startTime = currentTime;
+            const timeElapsed = currentTime - startTime;
+            const progress = Math.min(timeElapsed / duration, 1);
+            
+            // Fonction d'easing pour un effet d'ascenseur
+            const easeInOutCubic = progress < 0.5
+                ? 4 * progress * progress * progress
+                : 1 - Math.pow(-2 * progress + 2, 3) / 2;
+            
+            const position = startPosition * (1 - easeInOutCubic);
+            window.scrollTo(0, position);
+            
+            if (timeElapsed < duration) {
+                requestAnimationFrame(animation);
+            } else {
+                // Petit effet de rebond à l'arrivée
+                window.scrollTo(0, 0);
+            }
+        }
+        
+        requestAnimationFrame(animation);
+        
+        // Effet visuel sur le bouton
+        scrollToTopBtn.style.transform = 'translateY(0) scale(0.9)';
+        setTimeout(() => {
+            scrollToTopBtn.style.transform = 'translateY(0) scale(1)';
+        }, 200);
+    }
+    
+    // Event listeners
+    window.addEventListener('scroll', toggleScrollButton, { passive: true });
+    
+    scrollToTopBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        smoothScrollToTop();
+    });
+    
+    // Animation d'entrée au chargement
+    window.addEventListener('load', function() {
+        toggleScrollButton();
+    });
+    
+    console.log('🚀 Bouton retour en haut activé avec effet ascenseur !');
+})();
+    </script>
+</body>
+</html>
